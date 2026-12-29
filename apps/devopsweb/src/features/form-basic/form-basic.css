@@ -1,0 +1,189 @@
+/* Feature theme imported by index.tsx and scoped to the .form-basic root.
+ * All rules remain inside that root.
+ * Reference the existing Tailwind setup without emitting another utility bundle.
+ * context/form-theme.md is currently empty; these are provisional defaults.
+ */
+
+@reference "../../app/globals.css";
+
+@layer components {
+  .form-basic {
+    --fb-background: #f8fafc;
+    --fb-surface: #ffffff;
+    --fb-text: #0f172a;
+    --fb-muted: #475569;
+    --fb-border: #cbd5e1;
+    --fb-primary: #4338ca;
+    --fb-primary-hover: #3730a3;
+    --fb-on-primary: #ffffff;
+    --fb-danger: #b91c1c;
+    --fb-radius: 0.75rem;
+
+    @apply min-h-screen px-4 py-8 sm:px-6 lg:px-8;
+    color-scheme: light;
+    background-color: var(--fb-background);
+    color: var(--fb-text);
+  }
+
+  .form-basic .fb-container {
+    @apply mx-auto max-w-5xl space-y-6;
+  }
+
+  .form-basic .fb-layout {
+    @apply grid items-stretch gap-6 md:grid-cols-2;
+  }
+
+  .form-basic .fb-box {
+    @apply h-full min-h-80;
+    background-color: #f1f5f9;
+  }
+
+  .form-basic .fb-editor-column {
+    @apply min-w-0 space-y-6;
+  }
+
+  .form-basic .fb-editor-column > .fb-box {
+    height: auto;
+  }
+
+  .form-basic .fb-question-panel {
+    min-width: 0;
+    background-color: #f1f5f9;
+  }
+
+  .form-basic .fb-question-card {
+    @apply min-w-0 space-y-4 rounded-lg border p-4;
+    border-color: var(--fb-border);
+    background-color: var(--fb-surface);
+  }
+
+  .form-basic .fb-required {
+    @apply flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium;
+  }
+
+  .form-basic .fb-checkbox {
+    @apply size-5 shrink-0;
+    accent-color: var(--fb-primary);
+  }
+
+  .form-basic .fb-checkbox:focus-visible {
+    outline: 2px solid var(--fb-primary);
+    outline-offset: 3px;
+  }
+
+  .form-basic .fb-button.fb-delete-button {
+    @apply max-w-full border whitespace-normal;
+    border-color: var(--fb-danger);
+    background-color: var(--fb-surface);
+    color: var(--fb-danger);
+  }
+
+  .form-basic .fb-button.fb-secondary-button {
+    @apply border;
+    border-color: var(--fb-border);
+    background-color: var(--fb-surface);
+    color: var(--fb-text);
+  }
+
+  .form-basic .fb-action-feedback:focus {
+    outline: 2px solid var(--fb-primary);
+    outline-offset: 3px;
+  }
+
+  .form-basic .fb-box-header {
+    @apply space-y-1 border-b pb-4;
+    border-color: var(--fb-border);
+  }
+
+  .form-basic .fb-panel {
+    @apply space-y-4 border p-5 sm:p-6;
+    border-color: var(--fb-border);
+    border-radius: var(--fb-radius);
+  }
+
+  .form-basic .fb-title {
+    @apply text-2xl font-semibold tracking-tight sm:text-2xl;
+  }
+
+  .form-basic .fb-heading {
+    @apply text-lg font-semibold;
+  }
+
+  .form-basic .fb-description {
+    @apply text-sm leading-6;
+    color: var(--fb-muted);
+  }
+
+  .form-basic .fb-field {
+    @apply space-y-2;
+  }
+
+  .form-basic .fb-label {
+    @apply block text-sm font-medium;
+  }
+
+  .form-basic .fb-control {
+    @apply block min-h-11 w-full rounded-lg border px-3 py-2 text-base;
+    border-color: var(--fb-border);
+    background-color: var(--fb-surface);
+    color: var(--fb-text);
+  }
+
+  .form-basic .fb-control::placeholder {
+    color: var(--fb-muted);
+  }
+
+  .form-basic .fb-tagged-input {
+    @apply relative pt-2;
+  }
+
+  .form-basic .fb-input-tag {
+    @apply absolute top-0 left-3 z-10 px-1 text-sm leading-4 font-normal;
+    background-color: var(--fb-surface);
+    color: var(--fb-muted);
+  }
+
+  .form-basic .fb-tagged-control {
+    @apply min-h-13 rounded-xl text-sm shadow-sm;
+    border-color: #a5b4fc;
+  }
+
+  .form-basic .fb-control:focus-visible,
+  .form-basic .fb-button:focus-visible {
+    outline: 2px solid var(--fb-primary);
+    outline-offset: 3px;
+  }
+
+  .form-basic .fb-control[aria-invalid="true"] {
+    border-color: var(--fb-danger);
+  }
+
+  .form-basic .fb-error {
+    @apply text-sm;
+    color: var(--fb-danger);
+  }
+
+  .form-basic .fb-button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium;
+    background-color: var(--fb-primary);
+    color: var(--fb-on-primary);
+  }
+
+  @media (hover: hover) {
+    .form-basic .fb-button.fb-secondary-button:enabled:hover {
+      background-color: var(--fb-background);
+    }
+    .form-basic .fb-button.fb-delete-button:enabled:hover {
+      background-color: #fef2f2;
+    }
+
+    .form-basic .fb-button:enabled:hover {
+      background-color: var(--fb-primary-hover);
+    }
+  }
+
+  .form-basic .fb-button:disabled,
+  .form-basic .fb-control:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+}

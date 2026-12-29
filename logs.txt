@@ -1,0 +1,1 @@
+2026-10-06 20:45:47 +05:30 — Problem: ESLint could not be invoked directly from the repository root because the root package had no ESLint dependency or flat config. Solution: added ESLint and the shared workspace config at the root; direct root linting now uses the shared base config. The existing `pnpm lint` Turbo workflow is unchanged.
